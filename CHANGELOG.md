@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.8.2 - 2026-11-26
+
+- Express Checkout on the checkout page now keeps the shipping address, pickup point, email, billing address and name entered at checkout, instead of replacing them with the details saved in the wallet.
+- Fixed Express Checkout orders placed by logged-in customers with zero shipping and no shipping method when the wallet's shipping address was in a different country than the customer's saved address. Orders are now rejected if the selected shipping rate is not available for the shipping address.
+- The phone number requirement of the Express Checkout Element now follows the Magento "Show Telephone" setting.
+- The installment amounts shown by the Payment Method Messaging Element on product pages now use the displayed final price, including special prices, catalog price rules and tier prices.
+- Subscription orders placed through Elements with Checkout Sessions are now finalized on placement, instead of staying in Pending Payment and eventually being canceled even though the payment succeeded.
+- Missing subscription orders are now recreated by the missing order handler when the quote ID is not present in the subscription metadata.
+- Fixed Payment Method Configuration settings for website and store view scopes that use different Stripe accounts. A warning is shown when the selected configuration is not available in the scope's Stripe account, and saved configurations are no longer cleared on network errors.
+- Payments of canceled multishipping orders are now flagged for a manual refund.
+
 ## 4.8.1 - 2026-11-09
 
 - Fixed Product Tax (FPT) amounts are now invoiced correctly for orders paid with redirect-based payment methods.
